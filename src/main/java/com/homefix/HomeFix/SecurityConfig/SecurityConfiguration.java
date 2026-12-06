@@ -49,7 +49,9 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/v1/users/register", "/api/v1/users/login").permitAll()
+                        .requestMatchers(
+                                "/swagger-ui.html").permitAll()
+                .requestMatchers("/test/api","/api/v1/users/register", "/api/v1/users/login").permitAll()
                 .anyRequest().authenticated()
         )
                 .cors(Customizer.withDefaults())
